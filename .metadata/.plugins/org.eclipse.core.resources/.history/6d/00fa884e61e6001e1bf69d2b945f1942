@@ -1,0 +1,28 @@
+package com.example;
+import akka.actor.AbstractActor;
+import akka.actor.Props;
+public  class question2 extends AbstractActor {
+	public static Props props() {
+		return Props.create(ActorA.class,ActorA::new);
+	}
+@Override
+	public Receive createReceive() {
+	return receiveBuilder()
+			.matchAny(this::handleAnyMessage).build();
+		
+	}
+private void handleAnyMessage(Object message) {
+	if (message instanceof Integer) {
+		int intValue=(int)message;
+		System.out.println("integer message:"+intValue);
+	}else if (message instanceof Double) {
+		double doubleValue=(double)message;
+		System.out.println("double message:"+doubleValue);
+	}else if (message instanceof String) {
+			String stringValue=(String)message;
+			System.out.println("string message:"+stringValue);
+		}
+	}
+}
+
+
